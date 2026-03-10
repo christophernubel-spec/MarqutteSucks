@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creighton vs. Marquette Rivalry Trivia</title>
+    <style>
+        :root {
+            --creighton-blue: #002b66;
+            --creighton-white: #ffffff;
+            --creighton-silver: #8a8d8f;
+            --marquette-blue: #003366;
+            --marquette-gold: #ffcc00;
+            --marquette-lt-blue: #6699cc;
+            
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 43, 102, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 85% 50%, rgba(255, 204, 0, 0.2) 0%, transparent 50%);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--creighton-white) 0%, var(--marquette-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        .teams-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1rem 2rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 100px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .team {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .team.creighton { color: var(--creighton-white); }
+        .team.marquette { color: var(--marquette-gold); }
+
+        .team-color-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px currentColor;
+        }
+        .team.creighton .team-color-dot { background-color: var(--creighton-blue); border: 2px solid var(--creighton-white); }
+        .team.marquette .team-color-dot { background-color: var(--marquette-blue); border: 2px solid var(--marquette-gold); }
+
+        .vs {
+            color: #cbd5e1;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--creighton-blue) 0%, var(--marquette-gold) 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        .question-container {
+            margin-bottom: 2rem;
+            min-height: 120px;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            line-height: 1.5;
+            font-weight: 600;
+            color: #f1f5f9;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.2rem;
+            color: #e2e8f0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 20px -10px rgba(0,0,0,0.5);
+        }
+
+        .option-btn:hover:not(:disabled)::before {
+            opacity: 1;
+        }
+
+        .option-btn.correct {
+            background-color: rgba(16, 185, 129, 0.2);
+            border-color: #10b981;
+            color: #34d399;
+        }
+
+        .option-btn.wrong {
+            background-color: rgba(239, 68, 68, 0.2);
+            border-color: #ef4444;
+            color: #f87171;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .feedback.correct {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid #10b981;
+            color: #ecfdf5;
+        }
+
+        .feedback.wrong {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid #ef4444;
+            color: #fef2f2;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, var(--creighton-blue) 0%, var(--marquette-blue) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px -10px rgba(0,30,102,0.6);
+            display: none;
+            margin: 0 auto;
+        }
+        
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -10px rgba(0,30,102,0.8);
+            filter: brightness(1.2);
+        }
+
+        .results-container {
+            text-align: center;
+            display: none;
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--marquette-gold) 0%, var(--creighton-blue) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            position: relative;
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.3);
+        }
+
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            background: var(--card-bg);
+            border-radius: 50%;
+        }
+
+        .score-text {
+            position: relative;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .results-msg {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #f1f5f9;
+        }
+
+        .results-desc {
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .restart-btn {
+            background: transparent;
+            border: 2px solid var(--marquette-gold);
+            color: var(--marquette-gold);
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .restart-btn:hover {
+            background: var(--marquette-gold);
+            color: #000;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.4);
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 2rem;
+                width: 95%;
+            }
+            .teams-banner {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .vs { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="quiz-container">
+        <div class="header">
+            <h1>Big East Battle</h1>
+            <p>The Deep History of Creighton vs. Marquette</p>
+        </div>
+
+        <div class="teams-banner">
+            <div class="team creighton">
+                <div class="team-color-dot"></div>
+                Creighton Bluejays
+            </div>
+            <div class="vs">vs</div>
+            <div class="team marquette">
+                <div class="team-color-dot"></div>
+                Marquette Golden Eagles
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="game-info">
+            <span id="question-tracker">Question 1 of 10</span>
+            <span id="score-tracker">Score: 0</span>
+        </div>
+
+        <div class="question-container">
+            <div class="question-text" id="question-text">Loading question...</div>
+        </div>
+
+        <div class="options-grid" id="options-grid">
+            <!-- Options will be dynamically injected here -->
+        </div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next Question</button>
+    </div>
+
+    <div class="container results-container" id="results-container">
+        <div class="header">
+            <h1>Rivalry Mastery</h1>
+            <p>Final Results</p>
+        </div>
+
+        <div class="score-circle">
+            <div class="score-text" id="final-score">0/0</div>
+        </div>
+
+        <div class="results-msg" id="results-msg">Great Job!</div>
+        <div class="results-desc" id="results-desc"></div>
+
+        <button class="restart-btn" onclick="restartQuiz()">Play Again</button>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "As of recent counts, what is the approximate all-time series record between Marquette and Creighton in men's basketball?",
+                options: [
+                    "Tied at 50-50",
+                    "Creighton leads 61-42",
+                    "Marquette leads 61-42",
+                    "Marquette leads 80-25"
+                ],
+                correctIndex: 2,
+                explanation: "Marquette leads the all-time men's basketball series against Creighton 61-42. The rivalry is long and storied!"
+            },
+            {
+                question: "When did Creighton and Marquette face off for the very first time in men's basketball, and what was the outcome?",
+                options: [
+                    "February 9, 1923 (Creighton won 24-9)",
+                    "March 15, 1955 (Marquette won 45-40)",
+                    "January 12, 1978 (Marquette won 60-58)",
+                    "December 2, 1910 (Creighton won 15-12)"
+                ],
+                correctIndex: 0,
+                explanation: "The first recorded matchup took place all the way back on February 9, 1923. Creighton won that low-scoring affair 24-9."
+            },
+            {
+                question: "On January 9, 2019, Marquette's Markus Howard set a Big East single-game scoring record and an opponent record against Creighton. How many points did he score?",
+                options: ["45", "50", "53", "55"],
+                correctIndex: 2,
+                explanation: "Markus Howard dropped a breathtaking 53 points in an overtime thriller that Marquette won 106-104."
+            },
+            {
+                question: "During Markus Howard's 53-point performance in 2019, how many three-pointers did he make?",
+                options: ["7 of 15", "10 of 14", "12 of 18", "8 of 10"],
+                correctIndex: 1,
+                explanation: "Howard was incredibly efficient from deep, shooting 15-for-26 overall and an incredible 10-for-14 from three-point range."
+            },
+            {
+                question: "On February 19, 2014, Creighton star Doug McDermott led his team to an 85-70 victory over Marquette. How many points did he score in that game?",
+                options: ["25", "31", "35", "18"],
+                correctIndex: 0,
+                explanation: "Doug McDermott scored 25 points against Marquette in that game, exploding for 17 of those points in the second half."
+            },
+            {
+                question: "What is the head-to-head record between head coaches Greg McDermott (Creighton) and Shaka Smart (Marquette) since Smart took over at Marquette?",
+                options: [
+                    "Smart leads 7-3",
+                    "McDermott leads 7-3",
+                    "Tied 5-5",
+                    "McDermott leads 9-1"
+                ],
+                correctIndex: 1,
+                explanation: "Greg McDermott's Creighton teams have gotten the better of Shaka Smart's Marquette squads, holding a 7-3 advantage in their matchups so far."
+            },
+            {
+                question: "When these two teams met in the Big East Tournament Quarterfinals on March 10, 2022, what was the result?",
+                options: [
+                    "Marquette won 82-75",
+                    "Creighton won 74-63",
+                    "Marquette won in OT 68-65",
+                    "Creighton won on a buzzer beater 71-70"
+                ],
+                correctIndex: 1,
+                explanation: "Creighton defeated Marquette 74-63 in the 2022 Big East Tournament Quarterfinals, advancing further in the postseason."
+            },
+            {
+                question: "The rivalry is often characterized as a clash of styles. Historically, what are the two programs known for?",
+                options: [
+                    "Marquette: Run-and-gun / Creighton: Defensive stalwarts",
+                    "Marquette: Gritty, tenacious defense / Creighton: Finesse, sharp shooting",
+                    "Marquette: Three-point heavy / Creighton: Inside presence and dunking",
+                    "Both are known for slow-paced, low-scoring defensive matches"
+                ],
+                correctIndex: 1,
+                explanation: "Marquette has a legacy of urban Milwaukee 'grit' and tenacity (dating back to Al McGuire), while Creighton from Omaha is highly respected for finesse, beautiful spacing, and sharp shooting."
+            },
+            {
+                question: "What was Marquette's largest margin of victory over Creighton in their relatively modern history (post-1988)?",
+                options: [
+                    "A 32-point win (82-50) on December 23, 1994",
+                    "A 25-point win (100-75) on January 5, 2018",
+                    "A 40-point win (90-50) on March 1, 2005",
+                    "A 20-point win (75-55) on February 14, 2023"
+                ],
+                correctIndex: 0,
+                explanation: "Marquette's largest modern margin of victory against the Bluejays was a commanding 82-50 win on December 23, 1994."
+            },
+            {
+                question: "A testament to how close this rivalry can be in modern Big East play, Marquette won a nail-biter on January 14, 2015. What was the final score?",
+                options: ["70-69", "53-52", "81-80 in OT", "65-64"],
+                correctIndex: 1,
+                explanation: "It was an absolute defensive grind! Marquette squeaked by with a one-point victory, 53-52, back in 2015."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        const questionText = document.getElementById('question-text');
+        const optionsGrid = document.getElementById('options-grid');
+        const feedback = document.getElementById('feedback');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const questionTracker = document.getElementById('question-tracker');
+        const scoreTracker = document.getElementById('score-tracker');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+
+        function initQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            updateStats();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            answered = false;
+            feedback.className = 'feedback';
+            feedback.style.display = 'none';
+            nextBtn.style.display = 'none';
+            
+            const q = quizData[currentQuestion];
+            questionText.textContent = q.question;
+            
+            optionsGrid.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.onclick = () => selectOption(index, btn);
+                optionsGrid.appendChild(btn);
+            });
+
+            // Update progress bar
+            const progress = ((currentQuestion) / quizData.length) * 100;
+            progressBar.style.width = progress + '%';
+        }
+
+        function selectOption(index, selectedBtn) {
+            if (answered) return;
+            answered = true;
+
+            const q = quizData[currentQuestion];
+            const buttons = optionsGrid.getElementsByClassName('option-btn');
+
+            // Disable all buttons
+            Array.from(buttons).forEach(btn => btn.disabled = true);
+
+            if (index === q.correctIndex) {
+                // Correct
+                selectedBtn.classList.add('correct');
+                score++;
+                feedback.textContent = "Correct! " + q.explanation;
+                feedback.className = 'feedback correct';
+            } else {
+                // Wrong
+                selectedBtn.classList.add('wrong');
+                buttons[q.correctIndex].classList.add('correct'); // Show correct answer
+                feedback.textContent = "Incorrect. " + q.explanation;
+                feedback.className = 'feedback wrong';
+            }
+
+            updateStats();
+            nextBtn.style.display = 'block';
+            
+            if (currentQuestion === quizData.length - 1) {
+                nextBtn.textContent = 'View Results';
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function updateStats() {
+            questionTracker.textContent = `Question ${currentQuestion + 1} of ${quizData.length}`;
+            scoreTracker.textContent = `Score: ${score}`;
+            if(currentQuestion >= quizData.length) {
+                 questionTracker.textContent = `Completed`;
+            }
+        }
+
+        function showResults() {
+            quizContainer.style.display = 'none';
+            resultsContainer.style.display = 'block';
+            
+            const percentage = (score / quizData.length) * 100;
+            document.getElementById('final-score').textContent = `${score}/${quizData.length}`;
+            
+            const msgEl = document.getElementById('results-msg');
+            const descEl = document.getElementById('results-desc');
+            
+            if (percentage === 100) {
+                msgEl.textContent = "Flawless Victory!";
+                descEl.textContent = "You are an absolute historian of Big East basketball. Whether you bleed Creighton Blue or Marquette Gold, your knowledge is unmatched.";
+            } else if (percentage >= 70) {
+                msgEl.textContent = "Great Job!";
+                descEl.textContent = "You clearly know your stuff when it comes to the deep-seated rivalry between these two great programs.";
+            } else if (percentage >= 40) {
+                msgEl.textContent = "Not Bad!";
+                descEl.textContent = "You've caught a few broadcasts and know the basics, but the deep lore of this rivalry still holds a few secrets for you.";
+            } else {
+                msgEl.textContent = "Time to Hit the Books!";
+                descEl.textContent = "You might need to watch some classic Big East reruns. Both Creighton and Marquette have an incredible history worth learning about!";
+            }
+        }
+
+        function restartQuiz() {
+            resultsContainer.style.display = 'none';
+            quizContainer.style.display = 'block';
+            initQuiz();
+        }
+
+        // Start the intro animation
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
